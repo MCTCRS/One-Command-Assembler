@@ -69,6 +69,23 @@ const oneCMD = {
         sourceLines = sourceLines.filter(line => line !== '');
         sourceLines = sourceLines.filter(line => line[0] !== '#');
 
+        // merge lines ends with \
+        const mergeLines = [];
+        for (let line of sourceLines) {
+            if (mergeLines.length === 0) {
+                mergeLines.push(line)
+                continue
+            }
+            const last = mergeLines[mergeLines.length - 1]
+            if (last.endsWith("\\")) {
+                mergeLines[mergeLines.length - 1] = last.slice(0, -1) + line
+                continue
+            }
+            mergeLines.push(line)
+        }
+        sourceLines = mergeLines
+
+
         const dataKey = "$DATA"
         const dataLine = sourceLines.filter(line => line.startsWith(dataKey));
         sourceLines = sourceLines.filter(line => !line.startsWith(dataKey));
